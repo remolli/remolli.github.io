@@ -7,6 +7,11 @@ const routes = [
     component: () => import('@/views/home/HomeView.vue')
   },
   {
+    path: '/foco-no-treino',
+    name: 'foco-no-treino',
+    component: () => import('@/views/focoNoTreino/FocoNoTreinoView.vue')
+  },
+  {
     path: '/privacidade/foco-no-treino',
     name: 'privacy-foco-no-treino',
     component: () => import('@/views/privacy/PrivacyPolicyView.vue')
