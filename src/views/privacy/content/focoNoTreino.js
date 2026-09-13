@@ -43,9 +43,15 @@ export const pt = {
             title: 'Dados de Saúde (HealthKit / Health Connect)',
             blocks: [
                 { type: 'p', text: 'O Aplicativo oferece uma integração opcional com o app Saúde (Apple HealthKit) e com o Health Connect (Android), permitindo sincronizar dados com relógios e outros dispositivos. Essa integração vem desligada por padrão e só passa a funcionar se você a ativar explicitamente nas configurações do Aplicativo.' },
-                { type: 'p', text: 'A integração é de mão única: o Aplicativo apenas grava. Quando ativada, ele envia ao HealthKit/Health Connect os treinos que você concluir — a sessão de exercício (tipo, início e duração), as calorias totais estimadas e, nos treinos de cárdio, a distância percorrida — para que apareçam nos anéis de atividade e no histórico de saúde do seu sistema operacional.' },
-                { type: 'p', text: 'O Aplicativo NÃO lê nenhum dado do HealthKit/Health Connect. Não solicitamos permissão de leitura de frequência cardíaca, peso, altura ou qualquer outro tipo de dado de saúde.' },
-                { type: 'p', text: 'Todos esses dados de saúde são processados e armazenados exclusivamente no banco de dados local do seu aparelho. O Aplicativo funciona inteiramente offline e não possui servidor próprio nem sistema de conta/login — por isso, seus dados de saúde nunca são enviados, vendidos ou compartilhados com o Prestador de Serviço ou com qualquer terceiro. Você pode desativar essa integração a qualquer momento nas configurações do Aplicativo, e revogar a permissão no próprio HealthKit/Health Connect; os treinos já gravados lá permanecem sob seu controle, para apagar quando quiser.' }
+                { type: 'p', text: 'O que o Aplicativo GRAVA: os treinos que você concluir — a sessão de exercício (tipo, início e duração), as calorias totais estimadas e, nos treinos de cárdio, a distância percorrida — para que apareçam nos anéis de atividade e no histórico de saúde do seu sistema operacional.' },
+                { type: 'p', text: 'O que o Aplicativo LÊ, e para quê:' },
+                { type: 'ul', items: [
+                    'Frequência cardíaca — para montar o gráfico de batimentos e o tempo em cada zona de esforço de um treino já concluído, e para recalcular as calorias a partir do seu esforço real em vez de uma estimativa por tipo de exercício.',
+                    'Treinos registrados por outros aplicativos ou pelo seu relógio — para que você possa importá-los manualmente para o seu histórico. Nada é importado automaticamente: a lista é exibida e você escolhe o que entra.',
+                    'Peso e altura — para preencher seu perfil sem que você precise digitar de novo, e porque são a base do cálculo de calorias.'
+                ] },
+                { type: 'p', text: 'Não solicitamos acesso a nenhum outro tipo de dado de saúde. Especificamente, não pedimos localização, rota de exercício, contagem de passos, sono, glicemia, pressão arterial nem dados de ciclo menstrual.' },
+                { type: 'p', text: 'Todos esses dados de saúde são processados e armazenados exclusivamente no banco de dados local do seu aparelho. O Aplicativo funciona inteiramente offline e não possui servidor próprio nem sistema de conta/login — por isso, seus dados de saúde nunca são enviados, vendidos ou compartilhados com o Prestador de Serviço ou com qualquer terceiro. Você pode desativar essa integração a qualquer momento nas configurações do Aplicativo, e revogar cada permissão individualmente no próprio HealthKit/Health Connect; os treinos já gravados lá permanecem sob seu controle, para apagar quando quiser. Dados já lidos e gravados no seu perfil (peso, altura) e no seu histórico permanecem no banco local do aparelho até que você os altere ou desinstale o Aplicativo.' }
             ]
         },
         {
@@ -201,9 +207,15 @@ export const en = {
             title: 'Health Data (HealthKit / Health Connect)',
             blocks: [
                 { type: 'p', text: "The Application offers an optional integration with Apple's Health app (HealthKit) and with Health Connect (Android), allowing you to sync data with watches and other devices. This integration is off by default and only becomes active if you explicitly enable it in the Application's settings." },
-                { type: 'p', text: "The integration is one-way: the Application only writes. When enabled, it sends the workouts you complete to HealthKit/Health Connect — the exercise session (type, start time and duration), the estimated total calories burned and, for cardio workouts, the distance covered — so they appear in your operating system's activity rings and health history." },
-                { type: 'p', text: 'The Application does NOT read any data from HealthKit/Health Connect. We do not request read access to heart rate, weight, height, or any other health data type.' },
-                { type: 'p', text: "All of this health data is processed and stored exclusively in your device's local database. The Application works entirely offline and has no server of its own and no account/login system — because of this, your health data is never sent, sold, or shared with the Service Provider or any third party. You can disable this integration at any time in the Application's settings, and revoke the permission in HealthKit/Health Connect itself; workouts already written there remain under your control, to delete whenever you wish." }
+                { type: 'p', text: "What the Application WRITES: the workouts you complete — the exercise session (type, start time and duration), the estimated total calories burned and, for cardio workouts, the distance covered — so they appear in your operating system's activity rings and health history." },
+                { type: 'p', text: 'What the Application READS, and why:' },
+                { type: 'ul', items: [
+                    'Heart rate — to draw the heart rate graph and the time spent in each effort zone for a completed workout, and to recalculate calories from your actual effort instead of an estimate based on exercise type.',
+                    'Workouts recorded by other apps or by your watch — so you can manually import them into your history. Nothing is imported automatically: the list is shown and you choose what comes in.',
+                    'Weight and height — to fill in your profile without you having to type it again, and because they are the basis of the calorie calculation.'
+                ] },
+                { type: 'p', text: 'We do not request access to any other health data type. Specifically, we do not request location, exercise route, step count, sleep, blood glucose, blood pressure, or menstrual cycle data.' },
+                { type: 'p', text: "All of this health data is processed and stored exclusively in your device's local database. The Application works entirely offline and has no server of its own and no account/login system — because of this, your health data is never sent, sold, or shared with the Service Provider or any third party. You can disable this integration at any time in the Application's settings, and revoke each permission individually in HealthKit/Health Connect itself; workouts already written there remain under your control, to delete whenever you wish. Data already read into your profile (weight, height) and into your history stays in the device's local database until you change it or uninstall the Application." }
             ]
         },
         {
