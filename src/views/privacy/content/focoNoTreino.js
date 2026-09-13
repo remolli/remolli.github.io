@@ -1,5 +1,5 @@
 const CONTACT_EMAIL = 'remollievandro@gmail.com'
-const EFFECTIVE_DATE = '2026-09-07'
+const EFFECTIVE_DATE = '2026-09-13'
 
 const thirdPartyLinks = [
     { label: 'AdMob', url: 'https://policies.google.com/technologies/partner-sites' },
@@ -43,9 +43,9 @@ export const pt = {
             title: 'Dados de Saúde (HealthKit / Health Connect)',
             blocks: [
                 { type: 'p', text: 'O Aplicativo oferece uma integração opcional com o app Saúde (Apple HealthKit) e com o Health Connect (Android), permitindo sincronizar dados com relógios e outros dispositivos. Essa integração vem desligada por padrão e só passa a funcionar se você a ativar explicitamente nas configurações do Aplicativo.' },
-                { type: 'p', text: 'Quando ativada, o Aplicativo pode ler do HealthKit/Health Connect: seu peso, sua altura e sua frequência cardíaca. Esses dados são usados apenas para (a) preencher seu perfil automaticamente, sem precisar digitar de novo, (b) calcular com mais precisão as calorias gastas em cada treino, usando peso e altura numa fórmula metabólica padrão, e (c) mostrar a frequência cardíaca média e máxima de um treino concluído.' },
-                { type: 'p', text: 'Quando ativada, o Aplicativo também pode gravar no HealthKit/Health Connect os treinos que você concluir (tipo e duração), as calorias ativas gastas e a distância percorrida, para que apareçam nos anéis de atividade e no histórico de saúde do seu sistema operacional.' },
-                { type: 'p', text: 'Todos esses dados de saúde são processados e armazenados exclusivamente no banco de dados local do seu aparelho. O Aplicativo funciona inteiramente offline e não possui servidor próprio nem sistema de conta/login — por isso, seus dados de saúde nunca são enviados, vendidos ou compartilhados com o Prestador de Serviço ou com qualquer terceiro. Você pode desativar essa integração a qualquer momento nas configurações do Aplicativo; dados já importados permanecem no seu histórico local até que você os apague ou desinstale o Aplicativo.' }
+                { type: 'p', text: 'A integração é de mão única: o Aplicativo apenas grava. Quando ativada, ele envia ao HealthKit/Health Connect os treinos que você concluir — a sessão de exercício (tipo, início e duração), as calorias totais estimadas e, nos treinos de cárdio, a distância percorrida — para que apareçam nos anéis de atividade e no histórico de saúde do seu sistema operacional.' },
+                { type: 'p', text: 'O Aplicativo NÃO lê nenhum dado do HealthKit/Health Connect. Não solicitamos permissão de leitura de frequência cardíaca, peso, altura ou qualquer outro tipo de dado de saúde.' },
+                { type: 'p', text: 'Todos esses dados de saúde são processados e armazenados exclusivamente no banco de dados local do seu aparelho. O Aplicativo funciona inteiramente offline e não possui servidor próprio nem sistema de conta/login — por isso, seus dados de saúde nunca são enviados, vendidos ou compartilhados com o Prestador de Serviço ou com qualquer terceiro. Você pode desativar essa integração a qualquer momento nas configurações do Aplicativo, e revogar a permissão no próprio HealthKit/Health Connect; os treinos já gravados lá permanecem sob seu controle, para apagar quando quiser.' }
             ]
         },
         {
@@ -201,9 +201,9 @@ export const en = {
             title: 'Health Data (HealthKit / Health Connect)',
             blocks: [
                 { type: 'p', text: "The Application offers an optional integration with Apple's Health app (HealthKit) and with Health Connect (Android), allowing you to sync data with watches and other devices. This integration is off by default and only becomes active if you explicitly enable it in the Application's settings." },
-                { type: 'p', text: 'When enabled, the Application may read from HealthKit/Health Connect: your weight, your height, and your heart rate. This data is used only to (a) automatically fill in your profile so you do not have to type it again, (b) more accurately calculate calories burned during a workout, using weight and height in a standard metabolic formula, and (c) show the average and maximum heart rate for a completed workout.' },
-                { type: 'p', text: "When enabled, the Application may also write to HealthKit/Health Connect the workouts you complete (type and duration), active calories burned, and distance traveled, so they appear in your operating system's activity rings and health history." },
-                { type: 'p', text: "All of this health data is processed and stored exclusively in your device's local database. The Application works entirely offline and has no server of its own and no account/login system — because of this, your health data is never sent, sold, or shared with the Service Provider or any third party. You can disable this integration at any time in the Application's settings; data already imported remains in your local history until you delete it or uninstall the Application." }
+                { type: 'p', text: "The integration is one-way: the Application only writes. When enabled, it sends the workouts you complete to HealthKit/Health Connect — the exercise session (type, start time and duration), the estimated total calories burned and, for cardio workouts, the distance covered — so they appear in your operating system's activity rings and health history." },
+                { type: 'p', text: 'The Application does NOT read any data from HealthKit/Health Connect. We do not request read access to heart rate, weight, height, or any other health data type.' },
+                { type: 'p', text: "All of this health data is processed and stored exclusively in your device's local database. The Application works entirely offline and has no server of its own and no account/login system — because of this, your health data is never sent, sold, or shared with the Service Provider or any third party. You can disable this integration at any time in the Application's settings, and revoke the permission in HealthKit/Health Connect itself; workouts already written there remain under your control, to delete whenever you wish." }
             ]
         },
         {
