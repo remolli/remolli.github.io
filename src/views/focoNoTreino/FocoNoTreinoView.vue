@@ -82,7 +82,10 @@
                     <p class="fnt-body">{{ p.text }}</p>
                 </div>
                 <div class="fnt-pillar-phone" data-reveal>
-                    <PhoneMockup :src="img[p.image]" :alt="p.alt" :glow="p.accent" />
+                    <PhoneMockup v-if="p.component === 'heart-rate'" :alt="p.alt" :glow="p.accent">
+                        <HeartRateShowcase />
+                    </PhoneMockup>
+                    <PhoneMockup v-else :src="img[p.image]" :alt="p.alt" :glow="p.accent" />
                 </div>
             </div>
         </div>
@@ -156,6 +159,7 @@ import LogoMark from '@/views/focoNoTreino/components/LogoMark.vue'
 import PhoneMockup from '@/views/focoNoTreino/components/PhoneMockup.vue'
 import StoreButtons from '@/views/focoNoTreino/components/StoreButtons.vue'
 import SetSimulator from '@/views/focoNoTreino/components/SetSimulator.vue'
+import HeartRateShowcase from '@/views/focoNoTreino/components/HeartRateShowcase.vue'
 import content from '@/views/focoNoTreino/content/landing.js'
 import { useReveal, useScrollDepth } from '@/views/focoNoTreino/composables/useReveal.js'
 
@@ -182,7 +186,8 @@ const img = {
 const icons = {
     offline: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01M2 2l20 20"/></svg>',
     lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
-    flame: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s4 4.5 4 8a4 4 0 0 1-8 0c0-1 .5-2 .5-2S6 11 6 14a6 6 0 0 0 12 0c0-5-6-12-6-12z"/></svg>'
+    flame: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s4 4.5 4 8a4 4 0 0 1-8 0c0-1 .5-2 .5-2S6 11 6 14a6 6 0 0 0 12 0c0-5-6-12-6-12z"/></svg>',
+    pulse: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="4"/><path d="M8 12h2l1.5-3 2 6 1.5-3h1.5"/></svg>'
 }
 
 function scrollTo(id) {
@@ -503,7 +508,10 @@ onUnmounted(() => {
 /* ─── Diferenciais ─── */
 .fnt-diffs {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    /* auto-fit, e não `repeat(3, 1fr)`: com o 4º card (relógio) o número fixo
+       deixava o último sozinho numa linha inteira. Assim a grade vira 2×2 ou
+       4×1 conforme a largura, sem media query nova. */
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 20px;
     margin-top: 44px;
 }

@@ -26,13 +26,13 @@ export default {
         title: ['Cada série conta.', 'Agora você tem'],
         titleAccent: 'prova disso.',
         subtitle: 'O Foco no Treino registra cada repetição, cárdio e medida — e transforma tudo em recordes, gráficos e níveis. Funciona 100% offline, no seu bolso.',
-        badges: ['Offline de verdade', 'Sem cadastro', 'Grátis para baixar']
+        badges: ['Offline de verdade', 'Sem cadastro', 'Grátis para baixar', 'Sincroniza com o relógio']
     },
 
     stats: [
         { value: 60, suffix: '+', label: 'exercícios com demonstração' },
         { value: 5, suffix: '', label: 'modalidades de cárdio' },
-        { value: 6, suffix: '', label: 'painéis de progresso' },
+        { value: 5, suffix: '', label: 'zonas de treino no gráfico de FC' },
         { value: 0, suffix: '', label: 'cadastros para começar' }
     ],
 
@@ -59,6 +59,14 @@ export default {
             image: 'cardio',
             alt: 'Resumo de uma corrida concluída no Foco no Treino, com calorias, distância e ritmo médio',
             accent: '#FF8A3D'
+        },
+        {
+            kicker: 'Relógio',
+            title: 'O que seu relógio sabe, o app usa',
+            text: 'Ligue a sincronização e cada treino vai direto para os seus anéis de atividade. Com o batimento na mão, a caloria deixa de ser estimativa por tempo e passa a ser o seu esforço real. No PRO, veja o gráfico e quanto tempo você passou em cada zona.',
+            component: 'heart-rate',
+            alt: 'Gráfico de frequência cardíaca de um treino com as cinco zonas de esforço e o tempo passado em cada uma',
+            accent: '#E57373'
         },
         {
             kicker: 'Progresso',
@@ -94,7 +102,8 @@ export default {
         items: [
             { icon: 'offline', title: 'Offline de verdade', text: 'Sem sinal no subsolo da academia? Problema do outro app. Aqui tudo roda no seu celular.' },
             { icon: 'lock', title: 'Zero cadastro', text: 'Abriu, treinou. Nenhuma conta, nenhum e-mail. Seus dados ficam no seu aparelho.' },
-            { icon: 'flame', title: 'Feito pra rotina', text: 'Sequência, missões e níveis pra você não parar na segunda semana — que é onde todo mundo para.' }
+            { icon: 'flame', title: 'Feito pra rotina', text: 'Sequência, missões e níveis pra você não parar na segunda semana — que é onde todo mundo para.' },
+            { icon: 'pulse', title: 'Relógio sem nuvem', text: 'Apple Watch e Health Connect conversam com o app direto no aparelho. Opcional, desligado por padrão, e nenhum dado de saúde sai daqui.' }
         ]
     },
 

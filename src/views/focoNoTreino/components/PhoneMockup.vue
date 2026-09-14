@@ -2,7 +2,15 @@
     <div class="fnt-phone" :class="{ 'has-glow': glow }" :style="glow ? { '--phone-glow': glow } : null">
         <div class="fnt-phone-frame">
             <span class="fnt-phone-island" aria-hidden="true"></span>
+            <!-- Com conteúdo no slot, a tela é reconstruída em HTML em vez de
+                 ser uma captura. É como o pilar do relógio mostra o gráfico de
+                 frequência sem depender de um print que envelheceria a cada
+                 mudança de layout do app. -->
+            <div v-if="$slots.default" class="fnt-phone-screen fnt-phone-live">
+                <slot />
+            </div>
             <img
+                v-else
                 class="fnt-phone-screen"
                 :src="src"
                 :alt="alt"
@@ -17,8 +25,9 @@
 
 <script setup>
 defineProps({
-    src: { type: String, required: true },
-    alt: { type: String, required: true },
+    /** Obrigatórios só quando não há slot — aí a tela vem de uma captura. */
+    src: { type: String, default: '' },
+    alt: { type: String, default: '' },
     /** Cor do brilho atrás do aparelho. Falsy = sem brilho. */
     glow: { type: [String, Boolean], default: false },
     eager: { type: Boolean, default: false }
@@ -74,5 +83,16 @@ defineProps({
     height: auto;
     border-radius: 36px;
     background: #0E0E10;
+}
+
+/* A tela reconstruída precisa da mesma proporção da captura (620×1348), senão
+   o aparelho encolhe até o tamanho do conteúdo e destoa dos outros pilares. */
+.fnt-phone-live {
+    aspect-ratio: 620 / 1348;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6% 4%;
 }
 </style>
