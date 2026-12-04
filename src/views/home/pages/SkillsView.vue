@@ -42,7 +42,7 @@ import { skillGroups } from '../content/site.js'
 <style scoped>
 .skl-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     gap: 18px;
     margin-top: 48px;
 }

@@ -46,7 +46,7 @@ import { services } from '../content/site.js'
 
 .svc-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(258px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 258px), 1fr));
     gap: 18px;
 }
 

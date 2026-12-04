@@ -202,31 +202,46 @@ const shots = [
 
 .prj-shots {
     position: relative;
-    height: clamp(300px, 36vw, 410px);
+    height: clamp(260px, 36vw, 410px);
 }
 
+/**
+ * O tamanho é ditado pela ALTURA, com largura automática.
+ *
+ * Antes era `width: 54%`: a largura vinha do container e a altura saía da
+ * proporção do print — que é de celular, quase 1:2. Em tela estreita isso
+ * gerava imagem muito mais alta que o container, e os três mockups desciam por
+ * cima do texto do card. Amarrando pela altura, nenhuma proporção estoura.
+ *
+ * `max-width: none` porque o Bootstrap, vindo do CDN, aplica `max-width: 100%`
+ * em toda imagem — sem isso ele reaperta a largura e desfaz a conta.
+ */
 .prj-shot {
     position: absolute;
-    width: 54%;
+    top: 50%;
+    left: 50%;
+    height: 88%;
+    width: auto;
+    max-width: none;
     border-radius: 18px;
     border: 1px solid var(--pf-border-strong);
     background: #0C0C0F;
     transition: transform .55s var(--pf-ease);
 }
 
-.prj-shot--0 { left: 0; top: 10%; z-index: 3; transform: rotate(-5deg); }
-.prj-shot--1 { left: 24%; top: 0; z-index: 2; transform: rotate(2deg); }
-.prj-shot--2 { right: 0; top: 14%; z-index: 1; transform: rotate(7deg); }
+.prj-shot--0 { z-index: 3; transform: translate(-96%, -50%) rotate(-5deg); }
+.prj-shot--1 { z-index: 2; transform: translate(-50%, -53%) rotate(2deg); }
+.prj-shot--2 { z-index: 1; transform: translate(-4%, -50%) rotate(7deg); }
 
-.prj-featured:hover .prj-shot--0 { transform: rotate(-8deg) translate(-7px, -9px); }
-.prj-featured:hover .prj-shot--1 { transform: rotate(0deg) translateY(-15px); }
-.prj-featured:hover .prj-shot--2 { transform: rotate(10deg) translate(7px, -9px); }
+.prj-featured:hover .prj-shot--0 { transform: translate(-103%, -55%) rotate(-8deg); }
+.prj-featured:hover .prj-shot--1 { transform: translate(-50%, -59%) rotate(0deg); }
+.prj-featured:hover .prj-shot--2 { transform: translate(3%, -55%) rotate(10deg); }
 
 /* ---------- Grade ---------- */
 
 .prj-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
     gap: 18px;
     margin-top: 18px;
 }
@@ -263,6 +278,15 @@ const shots = [
 
 @media (max-width: 900px) {
     .prj-featured { grid-template-columns: minmax(0, 1fr); }
-    .prj-shots { height: 290px; order: -1; }
+    .prj-shots { order: -1; }
+}
+
+/* Em tela estreita os três lado a lado viram tiras finas demais para se
+   reconhecer a tela do app. Dois bastam, e o do meio ganha o palco. */
+@media (max-width: 560px) {
+    .prj-shots { height: 230px; }
+    .prj-shot--2 { display: none; }
+    .prj-shot--0 { transform: translate(-82%, -50%) rotate(-6deg); }
+    .prj-shot--1 { transform: translate(-18%, -53%) rotate(4deg); }
 }
 </style>

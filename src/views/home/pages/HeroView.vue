@@ -153,11 +153,14 @@ function openCalendly() {
     box-shadow: 0 0 10px #34D399;
 }
 
+/* O mínimo é 2.2rem, não 2.9: a `clamp` trava no mínimo em tela estreita, e
+   "Evandro" a 46px já encosta nas bordas de um celular de 360px. */
 .hero-name {
-    font-size: clamp(2.9rem, 8.5vw, 5.4rem);
+    font-size: clamp(2.2rem, 8.5vw, 5.4rem);
     font-weight: 800;
-    line-height: 1.02;
+    line-height: 1.04;
     margin: 22px 0 0;
+    overflow-wrap: break-word;
 }
 
 .hero-role {
@@ -331,9 +334,13 @@ function openCalendly() {
 }
 
 @media (max-width: 900px) {
+    .hero { min-height: auto; padding: 104px 0 72px; }
     .hero-inner { grid-template-columns: minmax(0, 1fr); }
-    .hero-aside { order: -1; flex-direction: row; flex-wrap: wrap; justify-content: flex-start; }
+    .hero-aside { order: -1; align-items: flex-start; }
+    .hero-avatar-ring { width: 128px; }
     .hero-terminal { display: none; }
     .hero-scroll { display: none; }
+    .hero-stats { gap: 18px 28px; margin-top: 36px; }
+    .hero-actions > .pf-btn:not(.pf-btn--icon) { flex: 1 1 100%; }
 }
 </style>
