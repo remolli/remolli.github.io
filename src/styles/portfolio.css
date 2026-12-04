@@ -1,0 +1,321 @@
+/**
+ * Sistema visual do portfólio.
+ *
+ * Tudo vive sob `.pf`, nunca no `:root`. A landing /foco-no-treino tem os
+ * tokens dela (`--fnt-*`) e o Bootstrap vem de CDN no index.html — escopar
+ * aqui é o que impede os três de brigarem por cascata.
+ *
+ * O acento é violeta/ciano de propósito: o verde `#00E676` é a marca do Foco
+ * no Treino, e o portfólio precisa de identidade própria para o card do app
+ * poder usar o verde dele como cor do projeto.
+ */
+
+.pf {
+  --pf-bg: #09090B;
+  --pf-surface: #121216;
+  --pf-surface-2: #17171C;
+  --pf-surface-3: #1D1D24;
+
+  --pf-text: #F4F4F6;
+  --pf-text-2: #C4C4CE;
+  --pf-muted: #8E8E99;
+
+  --pf-border: rgba(255, 255, 255, 0.07);
+  --pf-border-strong: rgba(255, 255, 255, 0.14);
+
+  --pf-accent: #7C5CFF;
+  --pf-accent-2: #22D3EE;
+  --pf-accent-soft: rgba(124, 92, 255, 0.14);
+
+  --pf-r-sm: 10px;
+  --pf-r-md: 14px;
+  --pf-r-lg: 20px;
+  --pf-r-xl: 28px;
+
+  --pf-ease: cubic-bezier(.22, 1, .36, 1);
+  --pf-shell: min(1180px, calc(100vw - 48px));
+
+  background: var(--pf-bg);
+  color: var(--pf-text);
+  font-family: 'Nunito Sans', sans-serif;
+  text-align: left;
+  overflow-x: clip;
+}
+
+.pf h1, .pf h2, .pf h3, .pf h4 {
+  font-family: 'Alexandria', 'Montserrat', sans-serif !important;
+  color: var(--pf-text);
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.pf p { margin: 0; }
+
+.pf-shell {
+  width: var(--pf-shell);
+  margin: 0 auto;
+}
+
+.pf-section {
+  padding: clamp(72px, 11vh, 132px) 0;
+  position: relative;
+}
+
+/* ---------- Cabeçalho de seção ---------- */
+
+.pf-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--pf-accent-2);
+  margin-bottom: 14px;
+}
+
+.pf-eyebrow::before {
+  content: '';
+  width: 22px;
+  height: 1px;
+  background: var(--pf-accent-2);
+  opacity: .6;
+}
+
+.pf-title {
+  font-size: clamp(1.9rem, 4.4vw, 3rem);
+  line-height: 1.08;
+  font-weight: 800;
+}
+
+.pf-lead {
+  color: var(--pf-text-2);
+  font-size: clamp(1rem, 1.5vw, 1.12rem);
+  line-height: 1.65;
+  max-width: 62ch;
+  margin-top: 16px;
+}
+
+/* ---------- Superfícies ---------- */
+
+.pf-card {
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-r-lg);
+  padding: 26px;
+  position: relative;
+  transition: border-color .4s var(--pf-ease), transform .4s var(--pf-ease),
+              background-color .4s var(--pf-ease);
+}
+
+.pf-card:hover {
+  border-color: var(--pf-border-strong);
+  background: var(--pf-surface-2);
+}
+
+/* O brilho segue o cursor: as duas variáveis são escritas em JS
+   (`usePointerGlow`) e ficam em 50% caso o JS não rode. */
+.pf-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity .45s var(--pf-ease);
+  background: radial-gradient(
+    380px circle at var(--pf-mx, 50%) var(--pf-my, 50%),
+    rgba(124, 92, 255, .13),
+    transparent 62%
+  );
+  pointer-events: none;
+}
+
+.pf-glow:hover::before { opacity: 1; }
+
+.pf-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--pf-border);
+  background: rgba(255, 255, 255, .025);
+  color: var(--pf-text-2);
+  font-size: .78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------- Botões ---------- */
+
+.pf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 22px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-family: 'Alexandria', sans-serif;
+  font-size: .94rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform .3s var(--pf-ease), background-color .3s var(--pf-ease),
+              border-color .3s var(--pf-ease), color .3s var(--pf-ease);
+}
+
+.pf-btn--primary {
+  background: var(--pf-accent);
+  color: #fff;
+}
+
+.pf-btn--primary:hover {
+  background: #8E72FF;
+  transform: translateY(-2px);
+  color: #fff;
+}
+
+.pf-btn--ghost {
+  background: transparent;
+  border-color: var(--pf-border-strong);
+  color: var(--pf-text);
+}
+
+.pf-btn--ghost:hover {
+  border-color: var(--pf-accent-2);
+  color: var(--pf-accent-2);
+  transform: translateY(-2px);
+}
+
+.pf-btn--icon {
+  padding: 0;
+  width: 46px;
+  height: 46px;
+  border-color: var(--pf-border-strong);
+  background: transparent;
+  color: var(--pf-text);
+  font-size: 1.05rem;
+}
+
+.pf-btn--icon:hover {
+  border-color: var(--pf-accent);
+  color: var(--pf-accent);
+  transform: translateY(-2px);
+}
+
+/* ---------- Revelação na rolagem ---------- */
+
+.pf [data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .7s var(--pf-ease), transform .7s var(--pf-ease);
+}
+
+.pf [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.pf [data-reveal][data-delay="1"] { transition-delay: .08s; }
+.pf [data-reveal][data-delay="2"] { transition-delay: .16s; }
+.pf [data-reveal][data-delay="3"] { transition-delay: .24s; }
+.pf [data-reveal][data-delay="4"] { transition-delay: .32s; }
+.pf [data-reveal][data-delay="5"] { transition-delay: .40s; }
+
+/* ---------- Aurora do topo ---------- */
+
+.pf-aurora {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.pf-aurora span {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: .5;
+  will-change: transform;
+}
+
+.pf-aurora span:nth-child(1) {
+  width: 46vw; height: 46vw;
+  top: -16vw; left: -8vw;
+  background: rgba(124, 92, 255, .40);
+  animation: pf-drift-a 19s var(--pf-ease) infinite alternate;
+}
+
+.pf-aurora span:nth-child(2) {
+  width: 36vw; height: 36vw;
+  top: 4vw; right: -8vw;
+  background: rgba(34, 211, 238, .26);
+  animation: pf-drift-b 23s var(--pf-ease) infinite alternate;
+}
+
+.pf-aurora span:nth-child(3) {
+  width: 28vw; height: 28vw;
+  bottom: -12vw; left: 32vw;
+  background: rgba(236, 72, 153, .18);
+  animation: pf-drift-c 27s var(--pf-ease) infinite alternate;
+}
+
+@keyframes pf-drift-a {
+  to { transform: translate3d(7vw, 5vw, 0) scale(1.12); }
+}
+@keyframes pf-drift-b {
+  to { transform: translate3d(-6vw, 8vw, 0) scale(1.18); }
+}
+@keyframes pf-drift-c {
+  to { transform: translate3d(5vw, -6vw, 0) scale(1.1); }
+}
+
+/* Malha sutil por cima da aurora, para o fundo não virar borrão de cor. */
+.pf-grid-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, .028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, .028) 1px, transparent 1px);
+  background-size: 62px 62px;
+  mask-image: radial-gradient(ellipse 78% 62% at 50% 32%, #000 38%, transparent 76%);
+  -webkit-mask-image: radial-gradient(ellipse 78% 62% at 50% 32%, #000 38%, transparent 76%);
+}
+
+/* ---------- Texto com acento ---------- */
+
+.pf-gradient-text {
+  background: linear-gradient(104deg, var(--pf-text) 8%, var(--pf-accent-2) 48%, var(--pf-accent) 86%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* ---------- Respeito a quem pediu menos movimento ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .pf *,
+  .pf *::before,
+  .pf *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+
+  .pf [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .pf { --pf-shell: calc(100vw - 32px); }
+  .pf-card { padding: 20px; }
+}
