@@ -37,8 +37,8 @@ export const projects = [
       'Cards com nome ficam bloqueados até o pagamento',
       'Produto sazonal, do zero ao checkout',
     ],
-    stack: ['JavaScript', 'Processamento no cliente', 'Pagamento'],
-    links: [],
+    stack: ['JavaScript', 'TypeScript', 'Cloudflare Workers', 'Processamento no cliente'],
+    links: [{ label: 'retro.anodogrupo.workers.dev', href: 'https://retro.anodogrupo.workers.dev' }],
   },
   {
     title: 'Me Libera Aí',
