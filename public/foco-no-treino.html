@@ -48,6 +48,28 @@
         gtag('config', 'G-8EYRZF0970');
     </script>
 
+    <!-- Pixel da Meta (conjunto de dados 1197947195913890).
+         Só nesta página, e não em public/index.html: o portfólio recebe
+         recrutador e cliente de software, e jogar essa gente no público do app
+         de treino estraga a segmentação do anúncio em vez de ajudar. Pela
+         mesma razão a política de privacidade, que é gerada a partir do outro
+         template, fica fora. -->
+    <script>
+        !function(f,b,e,v,n,t,s)
+        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)}(window, document,'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '1197947195913890');
+        fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+        src="https://www.facebook.com/tr?id=1197947195913890&ev=PageView&noscript=1"
+        alt="" /></noscript>
+
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
