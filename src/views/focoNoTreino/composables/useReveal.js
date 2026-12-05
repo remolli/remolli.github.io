@@ -8,6 +8,26 @@ export function track(name, params) {
 }
 
 /**
+ * Conversão para o Pixel da Meta.
+ *
+ * Fica separada do `track()` de propósito. O GA4 recebe tudo, marco de
+ * rolagem incluído; o Pixel só pode receber o que é conversão de verdade —
+ * mandar rolagem como conversão ensina o anúncio a procurar quem rola a
+ * página em vez de quem vai para a loja.
+ *
+ * `Lead` é evento padrão, então já aparece como objetivo no Gerenciador de
+ * Anúncios. Evento personalizado exigiria criar uma conversão antes de
+ * poder otimizar por ele.
+ *
+ * Não precisa segurar o clique para o envio terminar: o botão da loja abre
+ * em aba nova, então a página não é descarregada.
+ */
+export function trackMetaLead(params) {
+    if (typeof window.fbq !== 'function') return
+    window.fbq('track', 'Lead', params || {})
+}
+
+/**
  * Um único IntersectionObserver para a página inteira.
  * - [data-reveal] ganha a classe .is-visible ao entrar na viewport
  * - [data-count] anima o número de 0 até o valor final

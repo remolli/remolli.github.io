@@ -37,7 +37,7 @@
 
 <script setup>
 import { STORES } from '@/views/focoNoTreino/content/landing.js'
-import { track } from '@/views/focoNoTreino/composables/useReveal.js'
+import { track, trackMetaLead } from '@/views/focoNoTreino/composables/useReveal.js'
 
 const props = defineProps({
     /** Onde na página o botão está — vira dimensão do evento no GA4. */
@@ -48,6 +48,11 @@ const props = defineProps({
 
 function onClick(store) {
     track('store_click', { store, location: props.location, page: 'foco-no-treino' })
+    trackMetaLead({
+        content_name: store,
+        content_category: 'foco-no-treino',
+        location: props.location
+    })
 }
 </script>
 
