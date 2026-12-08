@@ -39,7 +39,9 @@
             </div>
 
             <div class="fnt-hero-phone" data-reveal>
-                <PhoneMockup :src="img.home" alt="Tela inicial do Foco no Treino com nível, sequência e o próximo treino" glow="#00E676" eager />
+                <PhoneMockup alt="Tela inicial do Foco no Treino com a sequência semanal, o programa guiado, o seu progresso e o próximo treino" glow="#00E676">
+                    <HomeShowcase />
+                </PhoneMockup>
             </div>
         </div>
     </section>
@@ -55,7 +57,7 @@
     </section>
 
     <!-- 3 · SIMULADOR -->
-    <section class="fnt-sec fnt-sec-sim">
+    <section id="experimente" class="fnt-sec fnt-sec-sim">
         <div class="fnt-wrap fnt-sim-grid">
             <div class="fnt-sim-copy" data-reveal>
                 <p class="fnt-kicker">{{ c.simulator.kicker }}</p>
@@ -85,6 +87,10 @@
                     <PhoneMockup v-if="p.component === 'heart-rate'" :alt="p.alt" :glow="p.accent">
                         <HeartRateShowcase />
                     </PhoneMockup>
+                    <!-- Telas interativas: cartão solto, como o simulador de séries -->
+                    <div v-else-if="p.component" class="fnt-pillar-demo" :style="{ '--demo-glow': p.accent }">
+                        <component :is="demos[p.component]" />
+                    </div>
                     <PhoneMockup v-else :src="img[p.image]" :alt="p.alt" :glow="p.accent" />
                 </div>
             </div>
@@ -160,6 +166,13 @@ import PhoneMockup from '@/views/focoNoTreino/components/PhoneMockup.vue'
 import StoreButtons from '@/views/focoNoTreino/components/StoreButtons.vue'
 import SetSimulator from '@/views/focoNoTreino/components/SetSimulator.vue'
 import HeartRateShowcase from '@/views/focoNoTreino/components/HeartRateShowcase.vue'
+import HomeShowcase from '@/views/focoNoTreino/components/HomeShowcase.vue'
+import PlanBuilder from '@/views/focoNoTreino/components/PlanBuilder.vue'
+import WeeklyStreakDemo from '@/views/focoNoTreino/components/WeeklyStreakDemo.vue'
+import ProgressionDemo from '@/views/focoNoTreino/components/ProgressionDemo.vue'
+import WarmupGuide from '@/views/focoNoTreino/components/WarmupGuide.vue'
+import CardioCalculator from '@/views/focoNoTreino/components/CardioCalculator.vue'
+import '@/views/focoNoTreino/components/demo.css'
 import content from '@/views/focoNoTreino/content/landing.js'
 import { useReveal, useScrollDepth } from '@/views/focoNoTreino/composables/useReveal.js'
 
@@ -171,16 +184,23 @@ const c = content
 const animate = typeof window !== 'undefined' && 'IntersectionObserver' in window
 
 // Mapa explícito: o webpack resolve cada arquivo em build, sem require dinâmico.
+// As capturas antigas da Home, da execução, do cárdio e do treino concluído
+// saíram da página (mostravam a sequência diária): viraram telas interativas.
 const img = {
-    home: require('@/assets/foco-no-treino/home.webp'),
-    'treino-execucao': require('@/assets/foco-no-treino/treino-execucao.webp'),
-    'treino-concluido': require('@/assets/foco-no-treino/treino-concluido.webp'),
-    cardio: require('@/assets/foco-no-treino/cardio.webp'),
     'progresso-recordes': require('@/assets/foco-no-treino/progresso-recordes.webp'),
     'progresso-evolucao': require('@/assets/foco-no-treino/progresso-evolucao.webp'),
     'progresso-corpo': require('@/assets/foco-no-treino/progresso-corpo.webp'),
     'treinos-salvos': require('@/assets/foco-no-treino/treinos-salvos.webp'),
     'relatorio-pdf': require('@/assets/foco-no-treino/relatorio-pdf.webp')
+}
+
+/** Telas interativas dos pilares, pela chave `component` de content/landing.js. */
+const demos = {
+    plan: PlanBuilder,
+    streak: WeeklyStreakDemo,
+    progression: ProgressionDemo,
+    warmup: WarmupGuide,
+    cardio: CardioCalculator
 }
 
 const icons = {
@@ -461,6 +481,22 @@ onUnmounted(() => {
 }
 .fnt-pillar.is-flipped .fnt-pillar-copy { order: 2; }
 .fnt-pillar-phone { display: flex; justify-content: center; }
+/* O brilho atrás do cartão interativo, na cor do pilar — mesma leitura do
+   brilho atrás do celular nos pilares com captura. */
+.fnt-pillar-demo {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+}
+.fnt-pillar-demo::before {
+    content: '';
+    position: absolute;
+    inset: 10% -10% 10%;
+    background: radial-gradient(closest-side, var(--demo-glow, #00E676), transparent 72%);
+    opacity: .16;
+    filter: blur(44px);
+    pointer-events: none;
+}
 
 /* ─── Galeria ─── */
 .fnt-gallery { padding-bottom: clamp(48px, 7vw, 84px); }

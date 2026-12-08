@@ -25,14 +25,14 @@ export default {
         eyebrow: 'Musculação e cárdio · iPhone e Android',
         title: ['Cada série conta.', 'Agora você tem'],
         titleAccent: 'prova disso.',
-        subtitle: 'O Foco no Treino registra cada repetição, cárdio e medida — e transforma tudo em recordes, gráficos e níveis. Funciona 100% offline, no seu bolso.',
-        badges: ['Offline de verdade', 'Sem cadastro', 'Grátis para baixar', 'Sincroniza com o relógio']
+        subtitle: 'Treino pronto para o seu nível em 1 minuto, programa guiado para quem está começando e progressão de carga para quem já treina. Cada série vira recorde, gráfico e nível — 100% offline, no seu bolso.',
+        badges: ['Offline de verdade', 'Sem cadastro', 'Grátis para baixar', 'Programa guiado', 'Sincroniza com o relógio']
     },
 
     stats: [
-        { value: 60, suffix: '+', label: 'exercícios com demonstração' },
+        { value: 85, suffix: '', label: 'exercícios e alongamentos com demonstração' },
         { value: 5, suffix: '', label: 'modalidades de cárdio' },
-        { value: 5, suffix: '', label: 'zonas de treino no gráfico de FC' },
+        { value: 4, suffix: '', label: 'semanas de programa guiado' },
         { value: 0, suffix: '', label: 'cadastros para começar' }
     ],
 
@@ -43,21 +43,53 @@ export default {
         hint: 'Toque em “Concluir série” para começar'
     },
 
+    /**
+     * Cada pilar mostra uma tela do app. `component` = tela reconstruída e
+     * interativa (ver components/), `image` = captura em assets. Os interativos
+     * substituíram as capturas antigas, que mostravam a sequência diária.
+     */
     pillars: [
         {
-            kicker: 'Treino',
-            title: 'Treine sem pensar',
-            text: 'Rotinas prontas ou do seu jeito. Séries, carga e descanso na tela, cronômetro rodando e a demonstração de cada exercício a um toque.',
-            image: 'treino-execucao',
-            alt: 'Tela de execução de treino do Foco no Treino, com séries, carga e cronômetro de descanso',
+            kicker: 'Começando do zero',
+            title: 'Seu treino pronto em 1 minuto',
+            text: 'Três respostas e o app monta a semana: quais dias treinar, os exercícios, as séries e o descanso. Nunca fez o exercício? A carga vem sugerida pelo seu corpo e nível. Teste aqui.',
+            component: 'plan',
             accent: '#00E676'
         },
         {
-            kicker: 'Cárdio',
-            title: 'Cárdio que vira número',
-            text: 'Esteira, corrida, caminhada, bike e escada. Tempo, ritmo, distância, velocidade média e gasto calórico estimado ao fim de cada sessão.',
-            image: 'cardio',
-            alt: 'Resumo de uma corrida concluída no Foco no Treino, com calorias, distância e ritmo médio',
+            kicker: 'Constância',
+            title: 'Descansar não quebra sua sequência',
+            text: 'A sequência conta semanas com a meta cumprida, não dias seguidos — treinar 3x por semana já vale. Sumiu por uma semana? O app te recebe de volta com um treino mais leve, sem culpa.',
+            component: 'streak',
+            accent: '#FF8A3D'
+        },
+        {
+            kicker: 'Para quem já treina · PRO',
+            title: 'O app diz quando subir a carga',
+            text: 'Progressão inteligente a cada treino: mesma carga e mais uma repetição, ou carga maior quando você fecha a faixa. Aviso de platô com semana mais leve para destravar, e séries por músculo na semana com a faixa que gera resultado.',
+            component: 'progression',
+            accent: '#FFC94D'
+        },
+        {
+            kicker: 'Progresso',
+            title: 'Recordes que se anotam sozinhos',
+            text: 'Carga máxima, 1RM estimado e volume detectados a cada treino. Junto com tendências, evolução física e mapa muscular: seis painéis contando uma história só, a sua.',
+            image: 'progresso-recordes',
+            alt: 'Painel de recordes pessoais do Foco no Treino, com 1RM estimado e volume por exercício',
+            accent: '#FFC94D'
+        },
+        {
+            kicker: 'Pela saúde',
+            title: 'Aquecer, alongar e se mexer',
+            text: 'Aquecimento guiado antes do treino, alongamento depois e mobilidade de 5 minutos nos dias de descanso, com foto e cronômetro. O objetivo "Saúde e disposição" monta força leve, sem impacto e sem barra livre, com caminhada nos outros dias. Tudo grátis.',
+            component: 'warmup',
+            accent: '#4DB6AC'
+        },
+        {
+            kicker: 'Caloria de verdade',
+            title: 'Quanto você gastou de verdade?',
+            text: 'Esteira, caminhada, corrida, bike e escada calculadas pelo seu peso, altura, idade e sexo — com as mesmas equações que rodam no app. Mexa nos valores e veja o número mudar.',
+            component: 'cardio',
             accent: '#FF8A3D'
         },
         {
@@ -67,22 +99,6 @@ export default {
             component: 'heart-rate',
             alt: 'Gráfico de frequência cardíaca de um treino com as cinco zonas de esforço e o tempo passado em cada uma',
             accent: '#E57373'
-        },
-        {
-            kicker: 'Progresso',
-            title: 'Progresso que você vê',
-            text: 'Recordes pessoais, tendências, evolução física e mapa muscular. Seis painéis contando uma história só: a sua.',
-            image: 'progresso-recordes',
-            alt: 'Painel de recordes pessoais do Foco no Treino, com 1RM estimado e volume por exercício',
-            accent: '#FFC94D'
-        },
-        {
-            kicker: 'Constância',
-            title: 'Volte amanhã',
-            text: 'XP, níveis, sequência e missões do dia. Confete quando você termina. Porque constância é o treino de verdade.',
-            image: 'treino-concluido',
-            alt: 'Tela de treino concluído do Foco no Treino, com confete, XP ganho e subida de nível',
-            accent: '#8B5CF6'
         }
     ],
 
@@ -102,7 +118,7 @@ export default {
         items: [
             { icon: 'offline', title: 'Offline de verdade', text: 'Sem sinal no subsolo da academia? Problema do outro app. Aqui tudo roda no seu celular.' },
             { icon: 'lock', title: 'Zero cadastro', text: 'Abriu, treinou. Nenhuma conta, nenhum e-mail. Seus dados ficam no seu aparelho.' },
-            { icon: 'flame', title: 'Feito pra rotina', text: 'Sequência, missões e níveis pra você não parar na segunda semana — que é onde todo mundo para.' },
+            { icon: 'flame', title: 'Feito pra rotina', text: 'Sequência por semana, missões e níveis pra você não parar na segunda semana — que é onde todo mundo para. E, se parar, o app te ajuda a voltar.' },
             { icon: 'pulse', title: 'Relógio sem nuvem', text: 'Apple Watch e Health Connect conversam com o app direto no aparelho. Opcional, desligado por padrão, e nenhum dado de saúde sai daqui.' }
         ]
     },

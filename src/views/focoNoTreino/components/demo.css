@@ -1,0 +1,203 @@
+/*
+ * Base comum das telas interativas da landing (plano, sequência, progressão,
+ * aquecimento, calorias). Mesma linguagem visual do SetSimulator: cartão
+ * escuro, botões do app, verde de acento. Não é `scoped` para não repetir o
+ * mesmo bloco em cada componente — o prefixo `fnt-demo` evita colisão com o
+ * resto do portfólio. As variáveis `--fnt-*` vêm de `.fnt-page`.
+ */
+
+.fnt-demo {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    margin-inline: auto;
+    padding: 18px;
+    border-radius: var(--fnt-r-lg);
+    border: 1px solid var(--fnt-border);
+    background: var(--fnt-surface-low);
+    text-align: left;
+    overflow: hidden;
+    color: var(--fnt-text);
+}
+.fnt-demo.is-done {
+    border-color: rgba(0, 230, 118, .35);
+    box-shadow: var(--fnt-glow);
+}
+
+.fnt-demo-confetti {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.fnt-demo-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+.fnt-demo-top small {
+    display: block;
+    font-size: .78rem;
+    color: var(--fnt-muted);
+}
+.fnt-demo-top strong {
+    font-family: 'Alexandria', sans-serif;
+    font-weight: 800;
+    font-size: 1.08rem;
+    letter-spacing: -.3px;
+}
+
+.fnt-demo-pro {
+    flex: none;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 201, 77, .14);
+    color: #FFC94D;
+    font-family: 'Alexandria', sans-serif;
+    font-weight: 800;
+    font-size: .72rem;
+    letter-spacing: .8px;
+}
+
+.fnt-demo-label {
+    margin: 0 0 8px;
+    font-family: 'Alexandria', sans-serif;
+    font-weight: 700;
+    font-size: .72rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--fnt-muted);
+}
+
+.fnt-demo-panel {
+    padding: 14px;
+    border-radius: var(--fnt-r-md);
+    background: var(--fnt-surface);
+    border: 1px solid var(--fnt-border);
+}
+
+/* Opções em chip (questionário, modalidade) */
+.fnt-demo-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.fnt-demo-chip {
+    padding: 10px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--fnt-border-strong);
+    background: var(--fnt-surface);
+    color: var(--fnt-text);
+    font-family: 'Alexandria', sans-serif;
+    font-weight: 700;
+    font-size: .88rem;
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease, color .2s ease, transform .12s ease;
+}
+.fnt-demo-chip:hover { background: var(--fnt-surface-high); }
+.fnt-demo-chip:active { transform: scale(.97); }
+.fnt-demo-chip.is-on {
+    background: rgba(0, 230, 118, .14);
+    border-color: rgba(0, 230, 118, .55);
+    color: var(--fnt-accent);
+}
+
+/* Botões */
+.fnt-demo-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 12px;
+    padding: 15px;
+    border: 0;
+    border-radius: var(--fnt-r-md);
+    background: var(--fnt-accent);
+    color: var(--fnt-on-accent);
+    font-family: 'Alexandria', sans-serif;
+    font-weight: 700;
+    font-size: 1.02rem;
+    cursor: pointer;
+    box-shadow: var(--fnt-glow);
+    transition: filter .2s ease, transform .12s ease;
+}
+.fnt-demo-btn:hover { filter: brightness(1.08); }
+.fnt-demo-btn:active { transform: scale(.985); }
+.fnt-demo-btn:disabled { opacity: .45; cursor: default; box-shadow: none; filter: none; }
+.fnt-demo-btn svg { width: 20px; height: 20px; }
+
+.fnt-demo-ghost {
+    padding: 6px 10px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--fnt-accent);
+    font-family: 'Alexandria', sans-serif;
+    font-weight: 700;
+    font-size: .88rem;
+    cursor: pointer;
+}
+.fnt-demo-ghost:hover { background: rgba(0, 230, 118, .12); }
+
+.fnt-demo-link {
+    display: block;
+    margin: 12px auto 0;
+    padding: 4px 10px;
+    border: 0;
+    background: transparent;
+    color: var(--fnt-muted);
+    font-size: .84rem;
+    text-decoration: underline;
+    cursor: pointer;
+}
+.fnt-demo-link:hover { color: var(--fnt-text); }
+
+.fnt-demo-hint {
+    margin: 10px 0 0;
+    text-align: center;
+    font-size: .82rem;
+    line-height: 1.45;
+    color: var(--fnt-muted);
+}
+
+/* Caixa de resultado com o CTA das lojas */
+.fnt-demo-result {
+    position: relative;
+    z-index: 6;
+    margin-top: 14px;
+    padding: 16px;
+    border-radius: var(--fnt-r-md);
+    border: 1px solid rgba(0, 230, 118, .3);
+    background: rgba(0, 230, 118, .07);
+}
+.fnt-demo-result > strong {
+    display: block;
+    font-family: 'Alexandria', sans-serif;
+    font-weight: 800;
+    font-size: 1.08rem;
+    letter-spacing: -.3px;
+    margin-bottom: 6px;
+}
+.fnt-demo-result > p {
+    margin: 0 0 14px;
+    font-size: .92rem;
+    line-height: 1.55;
+    color: var(--fnt-muted);
+}
+
+.fnt-demo-fade-enter-active,
+.fnt-demo-fade-leave-active { transition: opacity .25s ease, transform .25s ease; }
+.fnt-demo-fade-enter-from,
+.fnt-demo-fade-leave-to { opacity: 0; transform: translateY(-6px); }
+
+@media (prefers-reduced-motion: reduce) {
+    .fnt-demo *,
+    .fnt-demo *::before,
+    .fnt-demo *::after { transition: none !important; animation: none !important; }
+}
