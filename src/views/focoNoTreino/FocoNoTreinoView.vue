@@ -39,9 +39,7 @@
             </div>
 
             <div class="fnt-hero-phone" data-reveal>
-                <PhoneMockup alt="Tela inicial do Foco no Treino com a sequência semanal, o programa guiado, o seu progresso e o próximo treino" glow="#00E676">
-                    <HomeShowcase />
-                </PhoneMockup>
+                <PhoneMockup :src="img[c.hero.image]" :alt="c.hero.alt" glow="#00E676" eager />
             </div>
         </div>
     </section>
@@ -128,7 +126,10 @@
         </div>
     </section>
 
-    <!-- 7 · CTA FINAL -->
+    <!-- 7 · PLANOS -->
+    <PlansSection :plans="c.plans" />
+
+    <!-- 8 · CTA FINAL -->
     <section id="baixar" class="fnt-final">
         <div class="fnt-final-glow" aria-hidden="true"></div>
         <div class="fnt-wrap fnt-center">
@@ -141,7 +142,7 @@
         </div>
     </section>
 
-    <!-- 8 · RODAPÉ -->
+    <!-- 9 · RODAPÉ -->
     <footer class="fnt-footer">
         <div class="fnt-wrap fnt-footer-inner">
             <div class="fnt-footer-brand">
@@ -166,7 +167,7 @@ import PhoneMockup from '@/views/focoNoTreino/components/PhoneMockup.vue'
 import StoreButtons from '@/views/focoNoTreino/components/StoreButtons.vue'
 import SetSimulator from '@/views/focoNoTreino/components/SetSimulator.vue'
 import HeartRateShowcase from '@/views/focoNoTreino/components/HeartRateShowcase.vue'
-import HomeShowcase from '@/views/focoNoTreino/components/HomeShowcase.vue'
+import PlansSection from '@/views/focoNoTreino/components/PlansSection.vue'
 import PlanBuilder from '@/views/focoNoTreino/components/PlanBuilder.vue'
 import WeeklyStreakDemo from '@/views/focoNoTreino/components/WeeklyStreakDemo.vue'
 import ProgressionDemo from '@/views/focoNoTreino/components/ProgressionDemo.vue'
@@ -184,9 +185,12 @@ const c = content
 const animate = typeof window !== 'undefined' && 'IntersectionObserver' in window
 
 // Mapa explícito: o webpack resolve cada arquivo em build, sem require dinâmico.
-// As capturas antigas da Home, da execução, do cárdio e do treino concluído
-// saíram da página (mostravam a sequência diária): viraram telas interativas.
+// As capturas são da versão 1.5, tiradas do app por
+// workout-app/integration_test/store_shots_test.dart, com dados de exemplo.
 const img = {
+    'inicio': require('@/assets/foco-no-treino/inicio.webp'),
+    'semana': require('@/assets/foco-no-treino/semana.webp'),
+    'trocar-exercicio': require('@/assets/foco-no-treino/trocar-exercicio.webp'),
     'progresso-recordes': require('@/assets/foco-no-treino/progresso-recordes.webp'),
     'progresso-evolucao': require('@/assets/foco-no-treino/progresso-evolucao.webp'),
     'progresso-corpo': require('@/assets/foco-no-treino/progresso-corpo.webp'),

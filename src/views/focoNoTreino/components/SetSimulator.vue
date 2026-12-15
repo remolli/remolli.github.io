@@ -47,7 +47,7 @@
             class="fnt-sim-row"
             :class="{ 'is-done': set.n <= completed, 'is-current': set.n === completed + 1 && !done }"
             :disabled="set.n !== completed + 1"
-            :aria-label="`Concluir série ${set.n}`"
+            :aria-label="`Marcar série ${set.n} como feita`"
             @click="completeSet">
             <span class="fnt-sim-n">{{ set.n }}</span>
             <span class="fnt-sim-v">{{ set.reps }}</span>
@@ -103,7 +103,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M4 12.5l5 5L20 6.5"/>
             </svg>
-            Concluir série {{ completed + 1 }}
+            Marcar série {{ completed + 1 }} como feita
         </button>
 
         <p v-if="!started" class="fnt-sim-hint">{{ hint }}</p>
@@ -122,7 +122,7 @@ import { useConfetti } from '@/views/focoNoTreino/composables/useConfetti.js'
 import { track } from '@/views/focoNoTreino/composables/useReveal.js'
 
 defineProps({
-    hint: { type: String, default: 'Toque em “Concluir série” para começar' }
+    hint: { type: String, default: 'Toque em “Marcar série 1 como feita”' }
 })
 
 const exerciseImg = require('@/assets/foco-no-treino/exercicio-rosca-martelo.webp')

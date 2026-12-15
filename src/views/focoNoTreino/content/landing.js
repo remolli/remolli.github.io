@@ -12,7 +12,7 @@ export const STORES = {
 
 export default {
     meta: {
-        documentTitle: 'Foco no Treino — treino offline, rápido e motivador',
+        documentTitle: 'Foco no Treino: app de musculação grátis e offline',
         htmlLang: 'pt-BR'
     },
 
@@ -22,15 +22,17 @@ export default {
     },
 
     hero: {
-        eyebrow: 'Musculação e cárdio · iPhone e Android',
-        title: ['Cada série conta.', 'Agora você tem'],
-        titleAccent: 'prova disso.',
-        subtitle: 'Treino pronto para o seu nível em 1 minuto, programa guiado para quem está começando e progressão de carga para quem já treina. Cada série vira recorde, gráfico e nível — 100% offline, no seu bolso.',
-        badges: ['Offline de verdade', 'Sem cadastro', 'Grátis para baixar', 'Programa guiado', 'Sincroniza com o relógio']
+        eyebrow: 'App de musculação e cárdio',
+        title: ['Abra e já saiba'],
+        titleAccent: 'o que treinar hoje.',
+        subtitle: 'Sua ficha de musculação no celular: a semana montada em 1 minuto, cada série marcada com um toque e os recordes anotados sozinhos. Aparelho ocupado? O app sugere outro na hora.',
+        badges: ['Grátis', 'Sem cadastro', 'Funciona sem internet', 'iPhone e Android'],
+        image: 'inicio',
+        alt: 'Tela inicial do Foco no Treino: o treino de hoje com o botão Iniciar treino, a semana, o progresso e as missões'
     },
 
     stats: [
-        { value: 85, suffix: '', label: 'exercícios e alongamentos com demonstração' },
+        { value: 98, suffix: '', label: 'exercícios e alongamentos com demonstração' },
         { value: 5, suffix: '', label: 'modalidades de cárdio' },
         { value: 4, suffix: '', label: 'semanas de programa guiado' },
         { value: 0, suffix: '', label: 'cadastros para começar' }
@@ -39,8 +41,8 @@ export default {
     simulator: {
         kicker: 'Experimente agora',
         title: 'Sinta o app antes de baixar',
-        subtitle: 'Esta é a tela de execução real do Foco no Treino. Conclua as três séries e veja o que acontece.',
-        hint: 'Toque em “Concluir série” para começar'
+        subtitle: 'É assim que você registra o treino no Foco no Treino. Marque as três séries e veja o que acontece.',
+        hint: 'Toque em “Marcar série 1 como feita”'
     },
 
     /**
@@ -57,6 +59,14 @@ export default {
             accent: '#00E676'
         },
         {
+            kicker: 'Novo · Academia cheia',
+            title: 'Aparelho ocupado? Troque na hora',
+            text: 'Toque em “Trocar exercício” e escolha outro que trabalha o mesmo músculo, com foto e passo a passo. Vale só para hoje: sua ficha continua igual, e as séries já feitas ficam guardadas. Grátis.',
+            image: 'trocar-exercicio',
+            alt: 'Lista de exercícios que substituem o supino reto, com opções de halteres, máquina e peso do corpo',
+            accent: '#00E676'
+        },
+        {
             kicker: 'Constância',
             title: 'Descansar não quebra sua sequência',
             text: 'A sequência conta semanas com a meta cumprida, não dias seguidos — treinar 3x por semana já vale. Sumiu por uma semana? O app te recebe de volta com um treino mais leve, sem culpa.',
@@ -66,14 +76,14 @@ export default {
         {
             kicker: 'Para quem já treina · PRO',
             title: 'O app diz quando subir a carga',
-            text: 'Progressão inteligente a cada treino: mesma carga e mais uma repetição, ou carga maior quando você fecha a faixa. Aviso de platô com semana mais leve para destravar, e séries por músculo na semana com a faixa que gera resultado.',
+            text: 'Progressão inteligente a cada treino: mesma carga e mais uma repetição, ou carga maior quando você fecha a faixa. Parou de evoluir? Ele avisa qual exercício travou e prepara uma semana mais leve. E mostra quantas séries cada músculo recebeu na semana.',
             component: 'progression',
             accent: '#FFC94D'
         },
         {
             kicker: 'Progresso',
             title: 'Recordes que se anotam sozinhos',
-            text: 'Carga máxima, 1RM estimado e volume detectados a cada treino. Junto com tendências, evolução física e mapa muscular: seis painéis contando uma história só, a sua.',
+            text: 'Carga máxima, 1RM estimado e volume detectados a cada treino. Com resumo, medidas, fotos e mapa dos músculos na mesma tela, em quatro abas. Grátis.',
             image: 'progresso-recordes',
             alt: 'Painel de recordes pessoais do Foco no Treino, com 1RM estimado e volume por exercício',
             accent: '#FFC94D'
@@ -106,10 +116,11 @@ export default {
         title: 'Cada canto pensado',
         subtitle: 'Arraste para o lado.',
         items: [
-            { image: 'treinos-salvos', caption: 'Suas rotinas', text: 'Salve seus treinos com cor e ícone próprios.', alt: 'Lista de treinos salvos no Foco no Treino' },
-            { image: 'progresso-evolucao', caption: 'Evolução física', text: 'Peso e medidas em gráfico, com histórico.', alt: 'Gráfico de evolução de peso e medidas corporais' },
+            { image: 'semana', caption: 'Sua semana', text: 'Treinos, cárdio e descanso, montados para o seu objetivo.', alt: 'Semana de treino montada, com musculação, cárdio e dias de descanso' },
+            { image: 'treinos-salvos', caption: 'Suas fichas', text: 'Monte e salve seus treinos, com cor e ícone próprios.', alt: 'Lista de treinos salvos no Foco no Treino' },
+            { image: 'progresso-evolucao', caption: 'Evolução física', text: 'Peso, medidas e fotos, com histórico.', alt: 'Gráfico de evolução de peso e medidas corporais' },
             { image: 'progresso-corpo', caption: 'Mapa muscular', text: 'Veja o que já recuperou e o que ainda não.', alt: 'Mapa muscular com estados de recuperação' },
-            { image: 'relatorio-pdf', caption: 'Relatório em PDF', text: 'Um resumo para levar ao médico ou nutricionista.', alt: 'Relatório em PDF gerado pelo Foco no Treino' }
+            { image: 'relatorio-pdf', caption: 'Relatório em PDF · PRO', text: 'Um resumo para levar ao médico ou nutricionista.', alt: 'Relatório em PDF gerado pelo Foco no Treino' }
         ]
     },
 
@@ -121,6 +132,47 @@ export default {
             { icon: 'flame', title: 'Feito pra rotina', text: 'Sequência por semana, missões e níveis pra você não parar na segunda semana — que é onde todo mundo para. E, se parar, o app te ajuda a voltar.' },
             { icon: 'pulse', title: 'Relógio sem nuvem', text: 'Apple Watch e Health Connect conversam com o app direto no aparelho. Opcional, desligado por padrão, e nenhum dado de saúde sai daqui.' }
         ]
+    },
+
+    /**
+     * Preços do Brasil. Precisam bater com os da App Store e do Google Play:
+     * mudou lá, mude aqui no mesmo dia.
+     */
+    plans: {
+        title: 'Treine de graça. Assine se quiser mais.',
+        subtitle: 'O essencial não tem prazo nem limite de treinos por semana. O PRO tira os anúncios e cuida da sua evolução.',
+        free: {
+            name: 'Grátis',
+            price: 'R$ 0',
+            period: 'para sempre',
+            items: [
+                'Registro de séries, cargas e descanso, sem limite de treinos feitos',
+                'Semana montada pelo seu objetivo e programa guiado para iniciantes',
+                'Troca de exercício na hora e 73 exercícios com foto',
+                'Cárdio com calorias calculadas para o seu corpo',
+                'Recordes, medidas, fotos e mapa dos músculos',
+                'Aquecimento, alongamento e mobilidade guiados',
+                'Sincronização com o relógio e histórico completo'
+            ],
+            note: 'Com alguns anúncios e até 3 fichas salvas.'
+        },
+        pro: {
+            name: 'PRO',
+            tagline: 'Para evoluir sem adivinhar.',
+            items: [
+                { title: 'Sem anúncios,', text: 'no app inteiro.' },
+                { title: 'Progressão inteligente:', text: 'fez 60 kg × 12 em todas as séries? Hoje ele sugere 62,5 kg × 10.' },
+                { title: 'Aviso de estagnação:', text: 'mostra o que parou de evoluir e prepara uma semana mais leve.' },
+                { title: 'Sua evolução em gráfico:', text: 'força por exercício e séries por músculo na semana.' },
+                { title: 'E mais:', text: 'fichas ilimitadas, zonas de batimento, relatório em PDF e qualquer cor de tema.' }
+            ],
+            prices: [
+                { name: 'Anual, pago por mês', value: 'R$ 9,90', per: '/mês', note: '12 parcelas, total de R$ 118,80', best: 'Recomendado' },
+                { name: 'Anual à vista', value: 'R$ 89,90', per: '/ano', note: 'equivale a R$ 7,49 por mês' },
+                { name: 'Mensal', value: 'R$ 14,90', per: '/mês', note: 'sem compromisso' }
+            ]
+        },
+        legal: 'Preços no Brasil. A assinatura é feita dentro do app, pela App Store ou pelo Google Play, e renova automaticamente até você cancelar. O anual pago por mês é um compromisso de 12 meses: se você cancelar antes, as parcelas que faltam continuam sendo cobradas. A disponibilidade de cada plano pode variar conforme o aparelho e a loja.'
     },
 
     finalCta: {
