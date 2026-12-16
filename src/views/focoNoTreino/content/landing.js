@@ -168,7 +168,7 @@ export default {
             ],
             prices: [
                 { name: 'Anual, pago por mês', value: 'R$ 9,90', per: '/mês', note: '12 parcelas, total de R$ 118,80', best: 'Recomendado' },
-                { name: 'Anual à vista', value: 'R$ 89,90', per: '/ano', note: 'equivale a R$ 7,49 por mês' },
+                { name: 'Anual à vista', value: 'R$ 79,90', per: '/ano', note: 'equivale a R$ 6,66 por mês' },
                 { name: 'Mensal', value: 'R$ 14,90', per: '/mês', note: 'sem compromisso' }
             ]
         },
