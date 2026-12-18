@@ -1,8 +1,9 @@
 const CONTACT_EMAIL = 'remollievandro@gmail.com'
-const EFFECTIVE_DATE = '2026-09-13'
+const EFFECTIVE_DATE = '2026-12-18'
 
 const thirdPartyLinks = [
     { label: 'AdMob', url: 'https://policies.google.com/technologies/partner-sites' },
+    { label: 'OpenFreeMap', url: 'https://openfreemap.org/privacy/' },
     { label: 'Google Analytics for Firebase', url: 'https://firebase.google.com/support/privacy' },
     { label: 'Firebase Crashlytics', url: 'https://firebase.google.com/support/privacy/' }
 ]
@@ -50,8 +51,20 @@ export const pt = {
                     'Treinos registrados por outros aplicativos ou pelo seu relógio — para que você possa importá-los manualmente para o seu histórico. Nada é importado automaticamente: a lista é exibida e você escolhe o que entra.',
                     'Peso e altura — para preencher seu perfil sem que você precise digitar de novo, e porque são a base do cálculo de calorias.'
                 ] },
-                { type: 'p', text: 'Não solicitamos acesso a nenhum outro tipo de dado de saúde. Especificamente, não pedimos localização, rota de exercício, contagem de passos, sono, glicemia, pressão arterial nem dados de ciclo menstrual.' },
+                { type: 'p', text: 'Não solicitamos acesso a nenhum outro tipo de dado de saúde. Especificamente, não pedimos ao HealthKit/Health Connect rota de exercício, contagem de passos, sono, glicemia, pressão arterial nem dados de ciclo menstrual.' },
                 { type: 'p', text: 'Todos esses dados de saúde são processados e armazenados exclusivamente no banco de dados local do seu aparelho. O Aplicativo funciona inteiramente offline e não possui servidor próprio nem sistema de conta/login — por isso, seus dados de saúde nunca são enviados, vendidos ou compartilhados com o Prestador de Serviço ou com qualquer terceiro. Você pode desativar essa integração a qualquer momento nas configurações do Aplicativo, e revogar cada permissão individualmente no próprio HealthKit/Health Connect; os treinos já gravados lá permanecem sob seu controle, para apagar quando quiser. Dados já lidos e gravados no seu perfil (peso, altura) e no seu histórico permanecem no banco local do aparelho até que você os altere ou desinstale o Aplicativo.' }
+            ]
+        },
+        {
+            title: 'Localização (corrida, caminhada e bicicleta)',
+            blocks: [
+                { type: 'p', text: 'Se você escolher registrar uma atividade ao ar livre no mapa, o Aplicativo pede acesso à localização do aparelho. O uso é opcional: sem a permissão, você registra a atividade informando o ritmo à mão.' },
+                { type: 'ul', items: [
+                    'Para quê: desenhar o trajeto e medir distância, velocidade, subida e calorias.',
+                    'Quando: com o mapa aberto e, depois que você toca em Começar, até concluir ou descartar a atividade, inclusive com a tela bloqueada. Durante esse tempo o sistema mostra um aviso visível. Fora disso, o Aplicativo não lê a sua localização.',
+                    'Onde fica: o trajeto é guardado somente no banco de dados local do seu aparelho. Apagar o treino apaga o trajeto.'
+                ] },
+                { type: 'p', text: 'Para mostrar as ruas, o Aplicativo baixa os pedaços do mapa que aparecem na tela do serviço OpenFreeMap (dados do OpenStreetMap). Esse serviço recebe o pedido do pedaço do mapa, que indica a região aproximada exibida, e o endereço IP da conexão. O trajeto e a sua posição exata não são enviados.' }
             ]
         },
         {
@@ -214,8 +227,20 @@ export const en = {
                     'Workouts recorded by other apps or by your watch — so you can manually import them into your history. Nothing is imported automatically: the list is shown and you choose what comes in.',
                     'Weight and height — to fill in your profile without you having to type it again, and because they are the basis of the calorie calculation.'
                 ] },
-                { type: 'p', text: 'We do not request access to any other health data type. Specifically, we do not request location, exercise route, step count, sleep, blood glucose, blood pressure, or menstrual cycle data.' },
+                { type: 'p', text: 'We do not request access to any other health data type. Specifically, we do not request from HealthKit/Health Connect exercise route, step count, sleep, blood glucose, blood pressure, or menstrual cycle data.' },
                 { type: 'p', text: "All of this health data is processed and stored exclusively in your device's local database. The Application works entirely offline and has no server of its own and no account/login system — because of this, your health data is never sent, sold, or shared with the Service Provider or any third party. You can disable this integration at any time in the Application's settings, and revoke each permission individually in HealthKit/Health Connect itself; workouts already written there remain under your control, to delete whenever you wish. Data already read into your profile (weight, height) and into your history stays in the device's local database until you change it or uninstall the Application." }
+            ]
+        },
+        {
+            title: 'Location (running, walking and cycling)',
+            blocks: [
+                { type: 'p', text: 'If you choose to record an outdoor activity on the map, the Application asks for access to your device location. This is optional: without the permission, you can log the activity by entering your pace manually.' },
+                { type: 'ul', items: [
+                    'Why: to draw your route and measure distance, speed, climb and calories.',
+                    'When: while the map is open and, after you tap Start, until you finish or discard the activity, including while the screen is locked. During that time the system shows a visible notice. Outside of that, the Application does not read your location.',
+                    'Where it is kept: the route is stored only in the local database on your device. Deleting the workout deletes the route.'
+                ] },
+                { type: 'p', text: 'To show the streets, the Application downloads the map pieces on your screen from the OpenFreeMap service (OpenStreetMap data). That service receives the request for each map piece, which indicates the approximate region being shown, and the IP address of the connection. Your route and exact position are not sent.' }
             ]
         },
         {
