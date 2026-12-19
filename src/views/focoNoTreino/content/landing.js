@@ -67,6 +67,14 @@ export default {
             accent: '#00E676'
         },
         {
+            kicker: 'Novo · Corrida, caminhada e bicicleta',
+            title: 'Corra e pedale no mapa, sem internet',
+            text: 'O GPS do celular desenha seu trajeto enquanto você vê distância, velocidade e calorias. No fim, velocidade máxima, piques e o tempo de cada quilômetro. Pode bloquear a tela e guardar no bolso, e dá para salvar o mapa da sua região para ver as ruas sem sinal. O trajeto fica só no seu aparelho. Grátis.',
+            image: 'corrida',
+            alt: 'Corrida em andamento no Foco no Treino: trajeto desenhado no mapa de um parque, com tempo, distância, velocidade, calorias e piques',
+            accent: '#4FC3F7'
+        },
+        {
             kicker: 'Constância',
             title: 'Descansar não quebra sua sequência',
             text: 'A sequência conta semanas com a meta cumprida, não dias seguidos — treinar 3x por semana já vale. Sumiu por uma semana? O app te recebe de volta com um treino mais leve, sem culpa.',
@@ -116,6 +124,7 @@ export default {
         title: 'Cada canto pensado',
         subtitle: 'Arraste para o lado.',
         items: [
+            { image: 'corrida-resumo', caption: 'Resumo da corrida', text: 'Trajeto, ritmo, velocidade máxima e piques.', alt: 'Resumo de uma corrida com calorias, mapa do trajeto, ritmo, velocidades e piques' },
             { image: 'semana', caption: 'Sua semana', text: 'Treinos, cárdio e descanso, montados para o seu objetivo.', alt: 'Semana de treino montada, com musculação, cárdio e dias de descanso' },
             { image: 'treinos-salvos', caption: 'Suas fichas', text: 'Monte e salve seus treinos, com cor e ícone próprios.', alt: 'Lista de treinos salvos no Foco no Treino' },
             { image: 'progresso-evolucao', caption: 'Evolução física', text: 'Peso, medidas e fotos, com histórico.', alt: 'Gráfico de evolução de peso e medidas corporais' },
@@ -149,6 +158,7 @@ export default {
                 'Registro de séries, cargas e descanso, sem limite de treinos feitos',
                 'Semana montada pelo seu objetivo e programa guiado para iniciantes',
                 'Troca de exercício na hora e 73 exercícios com foto',
+                'Corrida, caminhada e bicicleta no mapa, com GPS e sem internet',
                 'Cárdio com calorias calculadas para o seu corpo',
                 'Recordes, medidas, fotos e mapa dos músculos',
                 'Aquecimento, alongamento e mobilidade guiados',

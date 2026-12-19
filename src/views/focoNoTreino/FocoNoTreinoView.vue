@@ -189,6 +189,8 @@ const animate = typeof window !== 'undefined' && 'IntersectionObserver' in windo
 // workout-app/integration_test/store_shots_test.dart, com dados de exemplo.
 const img = {
     'inicio': require('@/assets/foco-no-treino/inicio.webp'),
+    'corrida': require('@/assets/foco-no-treino/corrida.webp'),
+    'corrida-resumo': require('@/assets/foco-no-treino/corrida-resumo.webp'),
     'semana': require('@/assets/foco-no-treino/semana.webp'),
     'trocar-exercicio': require('@/assets/foco-no-treino/trocar-exercicio.webp'),
     'progresso-recordes': require('@/assets/foco-no-treino/progresso-recordes.webp'),
